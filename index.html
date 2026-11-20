@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ember &amp; Olive · Mediterranean Grill (Demo)</title>
+  <meta name="description" content="Ember & Olive is a fictional Mediterranean grill used as a website demo by Ziad El Alami." />
+  <meta name="theme-color" content="#1C1410" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Demo notice: this restaurant does not exist -->
+  <div class="demo-bar">
+    Demo website for a <strong>fictional</strong> restaurant · Built by
+    <a href="https://elalamiz605-tech.github.io" target="_blank" rel="noopener">Ziad El Alami</a>
+  </div>
+
+  <header class="nav" id="nav">
+    <a href="#home" class="logo">Ember <span>&amp;</span> Olive</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="links">
+      <a href="#menu">Menu</a>
+      <a href="#hours">Hours</a>
+      <a href="#location">Location</a>
+      <button class="btn small" data-open-booking>Book a table</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME / HERO -->
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <p class="kicker">Mediterranean grill · Madrid</p>
+        <h1>Fire-kissed flavours,<br />olive-grove soul.</h1>
+        <p class="lead">Seasonal dishes cooked over oak embers, natural wines and a warm table waiting for you in the heart of the city.</p>
+        <div class="hero-cta">
+          <button class="btn" data-open-booking>Book a table</button>
+          <a href="#menu" class="btn outline">View the menu</a>
+        </div>
+      </div>
+      <!-- Decorative illustration (pure SVG, no external images) -->
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="60%" r="50%">
+              <stop offset="0" stop-color="#F2A65A" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#F2A65A" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="200" cy="230" r="170" fill="url(#glow)"/>
+          <ellipse cx="200" cy="270" rx="150" ry="40" fill="#2B1F18" stroke="#E9D8C4" stroke-width="3"/>
+          <ellipse cx="200" cy="262" rx="120" ry="28" fill="#3A2A20"/>
+          <g class="flame">
+            <path d="M200 120c30 40 50 70 30 110-8 16-22 26-30 30-8-4-22-14-30-30-20-40 0-70 30-110z" fill="#E4572E"/>
+            <path d="M200 170c16 22 26 40 14 62-4 8-10 13-14 15-4-2-10-7-14-15-12-22-2-40 14-62z" fill="#F2A65A"/>
+          </g>
+          <g fill="#7A8B45">
+            <ellipse cx="95" cy="110" rx="26" ry="10" transform="rotate(-35 95 110)"/>
+            <ellipse cx="125" cy="80" rx="26" ry="10" transform="rotate(-60 125 80)"/>
+            <ellipse cx="300" cy="100" rx="26" ry="10" transform="rotate(35 300 100)"/>
+          </g>
+          <circle cx="112" cy="128" r="9" fill="#4B5320"/>
+          <circle cx="288" cy="122" r="9" fill="#4B5320"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+    <section class="highlights">
+      <div><strong>Oak-ember grill</strong><span>Everything cooked over real fire</span></div>
+      <div><strong>Local produce</strong><span>From farms around Madrid</span></div>
+      <div><strong>Natural wines</strong><span>40+ bottles from small producers</span></div>
+    </section>
+
+    <!-- MENU -->
+    <section class="section" id="menu">
+      <h2>Our menu</h2>
+      <p class="sub">A short, seasonal menu that changes with the market.</p>
+      <div class="tabs" role="tablist" aria-label="Menu categories">
+        <button role="tab" class="tab active" aria-selected="true" data-tab="starters">Starters</button>
+        <button role="tab" class="tab" aria-selected="false" data-tab="mains">Mains</button>
+        <button role="tab" class="tab" aria-selected="false" data-tab="desserts">Desserts</button>
+        <button role="tab" class="tab" aria-selected="false" data-tab="drinks">Drinks</button>
+      </div>
+      <!-- Menu items are rendered from data in script.js -->
+      <div class="menu-list" id="menu-list" role="tabpanel" aria-live="polite"></div>
+      <p class="note">V = vegetarian · VG = vegan · GF = gluten-free. Please tell us about any allergies.</p>
+    </section>
+
+    <!-- HOURS -->
+    <section class="section split" id="hours">
+      <div>
+        <h2>Opening hours</h2>
+        <p class="sub">Kitchen closes 30 minutes before closing time.</p>
+        <p class="status" id="open-status"></p>
+      </div>
+      <table class="hours">
+        <tbody id="hours-table"></tbody>
+      </table>
+    </section>
+
+    <!-- LOCATION -->
+    <section class="section split" id="location">
+      <div>
+        <h2>Find us</h2>
+        <p class="sub">In the centre of Madrid, 3 minutes from Sol metro station.</p>
+        <address>
+          Calle Ficticia 12<br />
+          28012 Madrid, Spain<br />
+          <a href="tel:+34910000000">+34 910 000 000</a> (demo number)
+        </address>
+        <button class="btn" data-open-booking>Book a table</button>
+      </div>
+      <!-- OpenStreetMap embed: free, no API key -->
+      <iframe
+        class="map"
+        title="Map of central Madrid"
+        loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-3.7095%2C40.4130%2C-3.6975%2C40.4205&amp;layer=mapnik">
+      </iframe>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="logo">Ember <span>&amp;</span> Olive</p>
+    <p>Ember &amp; Olive is a fictional restaurant created for portfolio purposes. Name, address and phone number are not real.</p>
+    <p>Website by <a href="https://elalamiz605-tech.github.io" target="_blank" rel="noopener">Ziad El Alami</a> · <a href="https://github.com/elalamiz605-tech/restaurant-website-demo" target="_blank" rel="noopener">Source code</a></p>
+  </footer>
+
+  <!-- BOOKING MODAL -->
+  <dialog id="booking" aria-labelledby="booking-title">
+    <form id="booking-form" novalidate>
+      <button type="button" class="close" data-close-booking aria-label="Close">×</button>
+      <h2 id="booking-title">Book a table</h2>
+      <p class="sub">Demo form: no reservation is actually made.</p>
+      <div class="row">
+        <label>Name<input name="guestName" required autocomplete="name" /></label>
+        <label>Guests
+          <select name="guests" required>
+            <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+            <option value="7">7+</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Date<input type="date" name="date" required /></label>
+        <label>Time
+          <select name="time" required id="time-select"></select>
+        </label>
+      </div>
+      <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <button type="submit" class="btn full">Confirm booking</button>
+    </form>
+    <div class="confirm" id="booking-confirm" hidden>
+      <div class="check" aria-hidden="true">✓</div>
+      <h2>See you soon!</h2>
+      <p id="confirm-text"></p>
+      <p class="sub">This is a demo: no email has been sent.</p>
+      <button class="btn" data-close-booking>Close</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
